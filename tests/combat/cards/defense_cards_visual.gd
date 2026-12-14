@@ -90,7 +90,7 @@ func _ready() -> void:
 			app.view.select_card("card_%03d" % index)
 			app.view.play_selected(0)
 			await idle()
-		check(app.view.model.energy == 0 and app.view.model.block == 29 and app.view.model.enemies[0].weak == 2, form + ": actual battle view plays three skills for three energy, 29 block and two weakness")
+		check(app.view.model.energy == 0 and app.view.model.block == 31 and app.view.model.enemies[0].weak == 2, form + ": actual battle view plays three skills for three energy, 31 block and two weakness")
 		check(app.view.model.hand.size() == 1 and app.view.model.discard_pile.size() == 3 and app.view.model.stance == form, form + ": draw, discard and stance remain correct after animations")
 		check(Game.valid_combat(app.view.model.snapshot()), form + ": animated skills preserve valid card zones")
 		await shot(form + "-after-three-skills")

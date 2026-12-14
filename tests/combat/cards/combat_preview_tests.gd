@@ -173,6 +173,7 @@ func test_numeric_effects() -> void:
 	m = fixture([17])
 	m.ammo = 9
 	text = preview_text(m)
+	contains(text, "造成20点伤害。", "Melee muzzle strike preview")
 	contains(text, "回弹1。", "Melee automatic ammo precedes extra gain")
 	contains(text, "获得0弹药。", "Extra card ammo sees capacity after automatic ammo")
 	m.ammo = 8
@@ -239,9 +240,9 @@ func test_numeric_effects() -> void:
 	m.enemies[0].hp = 501
 	m.enemies[1].hp = 500
 	m.enemies[2].hp = 0
-	contains(preview_text(m, 0), "造成21点伤害。", "Execution excludes just above half health")
-	contains(preview_text(m, 1), "造成33点伤害。", "Execution includes exactly half health")
-	contains(preview_text(m, -1), "造成21–33点伤害。", "Execution unknown target range")
+	contains(preview_text(m, 0), "造成27点伤害。", "Execution excludes just above half health")
+	contains(preview_text(m, 1), "造成36点伤害。", "Execution includes exactly half health")
+	contains(preview_text(m, -1), "造成27–36点伤害。", "Execution unknown target range")
 	m = fixture([37], "ranged", 2)
 	m.enemies[0].bleed = 4
 	m.enemies[1].bleed = 5
@@ -439,6 +440,7 @@ func _ready() -> void:
 	check(m.card_preview("card_000").cardText == m.card("card_000").cardText, "Stance card gets no implicit draw or discount text")
 	m = fixture([33])
 	m.parry = 1
+	contains(preview_text(m), "获得20点格挡。", "Counter Stance block preview")
 	check(m.card_preview("card_000").cardText.replace(" ","").contains("1层弹反"), "New Counter Stance previews one gained charge: "+m.card_preview("card_000").cardText)
 	print("COMBAT PREVIEW: %d checks, %d failures" % [checks, failures.size()])
 	get_tree().quit(0 if failures.is_empty() else 1)

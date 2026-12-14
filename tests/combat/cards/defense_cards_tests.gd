@@ -29,7 +29,7 @@ func conserved(model: CombatModel, context: String) -> void:
 	check(Game.valid_combat(model.snapshot()), context + ": shared snapshot validation passes")
 
 func test_both_forms() -> void:
-	var block_values := {41:14, 42:8, 43:7}
+	var block_values := {41:14, 42:8, 43:9}
 	for form in ["melee", "ranged"]:
 		for number in [41,42,43]:
 			var model: CombatModel = fixtures.fixture([number], form, 2)
@@ -98,8 +98,8 @@ func test_weakness_and_block_lifetime() -> void:
 	model.enemies[0].intent = model.enemies[0].intentSequence[0].duplicate(true)
 	model.play_card("card_000",0)
 	var round_result := model.end_turn()
-	# roundi(10 * .75) = 8 per hit; seven block absorbs the first hit.
-	check(round_result.attacks[0].hits.map(func(hit): return hit.damage) == [1,8] and model.player_hp == 91 and model.enemies[0].weak == 1, "Two weakness layers reduce both first-turn hits; seven player block absorbs once")
+	# Each weakened hit rounds to 8. Nine block absorbs the first hit and one point of the second.
+	check(round_result.attacks[0].hits.map(func(hit): return hit.damage) == [0,7] and model.player_hp == 93 and model.enemies[0].weak == 1, "Two weakness layers reduce both first-turn hits; nine block carries into the second hit")
 	check(model.block == 0, "Remaining player block clears when the next player turn starts")
 	round_result = model.end_turn()
 	check(round_result.attacks[0].damage == 16 and model.enemies[0].weak == 0, "Second enemy turn retains 25 percent weakness then expires")

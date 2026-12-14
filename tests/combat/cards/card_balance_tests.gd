@@ -26,13 +26,13 @@ func test_card_values() -> void:
 		var expected: Array = starters[number]
 		check(card.cost == expected[0] and card.effects[0].type == expected[1] and card.effects[0].amount == expected[2], "Starter unchanged: %02d" % number)
 	check(Game.card_catalog.noren_03.effects[1].value == "melee" and Game.card_catalog.noren_04.effects[1].value == "ranged", "Starter stance effects unchanged")
-	var exact := {5:["ammo",2],6:["block",8],11:["block",11],12:["ammo",3],13:["damage",10],14:["damage",6],15:["next_damage",5],16:["damage",9],17:["damage",16],18:["next_damage",4],19:["damage",8],21:["damage",8],25:["damage",14],27:["damage",6],29:["damage",14],31:["block",8],32:["block",14],33:["block",16],37:["damage",6],38:["damage",6]}
+	var exact := {5:["ammo",2],6:["block",8],11:["block",11],12:["ammo",3],13:["damage",10],14:["damage",6],15:["next_damage",5],16:["damage",9],17:["damage",20],18:["next_damage",4],19:["damage",8],21:["damage",8],25:["damage",18],27:["damage",6],29:["damage",14],31:["block",8],32:["block",14],33:["block",20],37:["damage",6],38:["damage",6],43:["block",9]}
 	for number in exact:
 		var effects: Array = Game.card_catalog["noren_%02d" % number].effects
 		var expected: Array = exact[number]
 		check(effects.any(func(e): return e.type == expected[0] and e.get("amount") == expected[1]), "Approved exact value: %02d" % number)
 	check(Game.card_catalog.noren_21.effects[0].lastAmmoBonus == 6, "Last-ammo bonus six")
-	check(Game.card_catalog.noren_25.effects[0].executeBonus == 8, "Execute bonus eight")
+	check(Game.card_catalog.noren_25.effects[0].executeBonus == 6, "Execute bonus six")
 	check(Game.card_catalog.noren_40.effects == [{"type":"power","value":"melee_attack_bleed"}], "Forty grants the new ability")
 	check(Game.card_catalog.noren_35.effects[0].amount == 2 and Game.card_catalog.noren_35.effects[0].hits == 3, "Triple attack remains two times three")
 	for card in Game.card_catalog.values():

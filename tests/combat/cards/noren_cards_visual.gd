@@ -184,7 +184,7 @@ func _ready() -> void:
 	await idle()
 	view.end_turn_pressed()
 	await idle()
-	check(view.model.turn==2 and view.model.parry==0 and view.model.enemies.map(func(e): return e.hp)==[110,120,120] and view.model.player_hp==50,"Single parry counters only the first attack; ten block and all three enemy attacks resolve once")
+	check(view.model.turn==2 and view.model.parry==0 and view.model.enemies.map(func(e): return e.hp)==[110,120,120] and view.model.player_hp==60,"Single parry counters only the first attack; twenty block and all three enemy attacks resolve once")
 	check(view.cards.size()==5 and view.model.energy==3 and view.model.block==0,"Turn refresh creates five playable cards")
 	await shot("parry-next-turn")
 	# Already-drawn empty formal hand does not refill on rebuilding the scene.

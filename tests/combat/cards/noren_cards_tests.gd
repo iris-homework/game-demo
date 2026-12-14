@@ -187,9 +187,9 @@ func _ready() -> void:
 	Game.state = Game.initial_state()
 	check(Game.state.deck.is_empty(),"No nonstarter owned on new adventure")
 	check(Game.owned_card_counts() == {"noren_01":4,"noren_02":4,"noren_03":1,"noren_04":1},"Exact initial ownership")
-	var base_damage := {1:6,9:8,13:10,14:9,16:9,17:16,19:8,20:9,21:8,25:14,26:30,27:6,28:6,29:14,35:6,37:6,38:6}
-	var ranged_damage := {1:9,9:12,13:15,14:9,16:14,17:24,19:12,20:42,21:12,25:21,26:66,27:9,28:10,29:21,35:9,37:9,38:9}
-	var blocks := {2:5,4:6,6:8,11:11,31:8,32:14,33:16,41:14,42:8,43:7}
+	var base_damage := {1:6,9:8,13:10,14:9,16:9,17:20,19:8,20:9,21:8,25:18,26:30,27:6,28:6,29:14,35:6,37:6,38:6}
+	var ranged_damage := {1:9,9:12,13:15,14:9,16:14,17:30,19:12,20:42,21:12,25:27,26:66,27:9,28:10,29:21,35:9,37:9,38:9}
+	var blocks := {2:5,4:6,6:8,11:11,31:8,32:14,33:20,41:14,42:8,43:9}
 	for form in ["melee","ranged"]:
 		for number in range(1,46):
 			var m := fixture([number,1],form)
@@ -260,9 +260,9 @@ func _ready() -> void:
 	m = fixture([21],"ranged"); m.ammo=1
 	check(play(m).damage == 21 and m.ammo == 0,"Last bullet checks prepayment ammo")
 	m = fixture([25],"ranged");m.enemies[0].hp = 500
-	check(play(m).damage == 33,"Execution includes exactly 50 percent")
+	check(play(m).damage == 36,"Execution includes exactly 50 percent")
 	m = fixture([25],"ranged");m.enemies[0].hp = 501
-	check(play(m).damage == 21,"Execution excludes above threshold")
+	check(play(m).damage == 27,"Execution excludes above threshold")
 	for bullets in [1,2,10]:
 		m=fixture([20],"ranged");m.ammo=bullets
 		result=play(m)
@@ -323,6 +323,8 @@ func _ready() -> void:
 	test_all_damage_bonus_sources_per_segment()
 	test_persistent_attack_bonuses()
 	test_hand_exhaust()
+	m=fixture([17]);play(m)
+	check(m.ammo==5,"Melee muzzle strike gains one ordinary and two extra ammo")
 	m=fixture([17]);m.ammo=9;play(m)
 	check(m.ammo==10,"Ammo cap applies to normal and extra gains")
 	m=fixture([14]);play(m);check(m.enemies[0].weak==2,"Melee gunstock applies two weak")
@@ -441,7 +443,7 @@ func _ready() -> void:
 	m=fixture([16],"ranged");result=play(m)
 	check(result.damage==14 and result.drawn.is_empty(),"Backstep Slash does not draw in ranged")
 	m=fixture([33]);result=play(m)
-	check(m.block==16 and m.parry==1 and m.exhaust_pile.is_empty() and m.discard_pile==["card_000"],"Counter Stance grants16 block and1 parry without exhausting")
+	check(m.block==20 and m.parry==1 and m.exhaust_pile.is_empty() and m.discard_pile==["card_000"],"Counter Stance grants 20 block and 1 parry without exhausting")
 	m=fixture([1]);m.powers=["ranged_mastery","persistent_bleed"];m.buffs.apply(m,"next_hit_damage",6)
 	var new_saved: Dictionary=JSON.parse_string(JSON.stringify(m.snapshot()))
 	check(Game.valid_combat(new_saved),"New powers and per-hit bonus validate in JSON snapshot")

@@ -375,14 +375,14 @@
     "cost": 2,
     "type": "attack",
     "archetype": "爆发直伤流",
-    "description": "造成 16 点伤害。近身技：额外获得 2 颗弹药。",
+    "description": "造成 20 点伤害。近身技：额外获得 2 颗弹药。",
     "target": "enemy",
     "sortOrder": 17,
     "artAssetId": "",
     "effects": [
       {
         "type": "damage",
-        "amount": 16
+        "amount": 20
       },
       {
         "type": "ammo",
@@ -390,7 +390,7 @@
         "when": "melee"
       }
     ],
-    "cardText": "造成16点伤害。近身技：额外获得2颗弹药。"
+    "cardText": "造成20点伤害。近身技：额外获得2颗弹药。"
   },
   {
     "id": "noren_18",
@@ -561,18 +561,18 @@
     "cost": 2,
     "type": "attack",
     "archetype": "爆发直伤流",
-    "description": "造成 14 点伤害。远程技：若目标在本牌使用前的生命值不高于其最大生命值的 50%，本牌基础伤害增加 8。",
+    "description": "造成 18 点伤害。远程技：若目标在本牌使用前的生命值不高于其最大生命值的 50%，本牌基础伤害增加 6。",
     "target": "enemy",
     "sortOrder": 25,
     "artAssetId": "",
     "effects": [
       {
         "type": "damage",
-        "amount": 14,
-        "executeBonus": 8
+        "amount": 18,
+        "executeBonus": 6
       }
     ],
-    "cardText": "造成14点伤害。\n远程技：若目标用牌前生命≤50%，基础伤害+8。"
+    "cardText": "造成18点伤害。\n远程技：若目标用牌前生命≤50%，基础伤害+6。"
   },
   {
     "id": "noren_26",
@@ -748,21 +748,21 @@
     "cost": 2,
     "type": "skill",
     "archetype": "裂伤流",
-    "description": "获得 16 点格挡和 1 层弹反。",
+    "description": "获得 20 点格挡和 1 层弹反。",
     "target": "self",
     "sortOrder": 33,
     "artAssetId": "",
     "effects": [
       {
         "type": "block",
-        "amount": 16
+        "amount": 20
       },
       {
         "type": "parry",
         "amount": 1
       }
     ],
-    "cardText": "获得16点格挡和1层弹反。"
+    "cardText": "获得20点格挡和1层弹反。"
   },
   {
     "id": "noren_34",
@@ -974,12 +974,12 @@
     "name": "干扰屏障",
     "target": "enemy",
     "sortOrder": 43,
-    "description": "获得7点格挡，对一名敌人施加2层虚弱。",
-    "cardText": "获得7点格挡，对一名敌人施加2层虚弱。",
+    "description": "获得9点格挡，对一名敌人施加2层虚弱。",
+    "cardText": "获得9点格挡，对一名敌人施加2层虚弱。",
     "effects": [
       {
         "type": "block",
-        "amount": 7
+        "amount": 9
       },
       {
         "type": "weak",

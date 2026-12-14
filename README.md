@@ -22,6 +22,8 @@
 
 ## 快速开始
 
+[下载最新正式版（Windows 与 macOS）](https://github.com/iris-homework/game-demo/releases/latest)
+
 无需安装引擎的 Windows／macOS 玩家发行包制作和启动方式见[独立发行版说明](docs/发行版制作.md)。以下步骤用于运行源工程。
 
 1. 使用 **Godot 4.7 标准版**导入本目录的 `project.godot`（Compatibility 渲染）。

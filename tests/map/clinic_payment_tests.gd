@@ -31,7 +31,8 @@ func verify_button(button: Button, expected_price: int, disabled: bool, context:
 	check(button != null, context + " button exists")
 	if button == null: return
 	check(button.text.contains("%d 信用点" % expected_price) if expected_price > 0 else button.text.contains("免费"), context + " price displayed")
-	check(button.text.contains("30%"), context + " percentage displayed")
+	var expected_heal := mini(30, 100 - int(Game.state.currentHp))
+	check(button.text.contains("30%%（+%d）" % expected_heal), context + " percentage and capped healing displayed")
 	check(button.disabled == disabled, context + " availability displayed")
 	check(button.tooltip_text.contains("最大生命值"), context + " basis explained")
 	check(button.icon == DemoUI.CREDIT_ICON if expected_price > 0 else button.icon == null, context + " paid-service icon")
@@ -115,6 +116,7 @@ func _ready() -> void:
 	rejected("clinic", "full HP does not charge")
 	check(notices.back().contains("已满"), "full HP has explicit feedback")
 	reset(95, 100)
+	check(Game.healing_service("clinic").label == "治疗 30%（+5）· 100 信用点", "partial healing preview shows actual gain and full price")
 	check(Game.heal_at("clinic") and Game.state.currentHp == 100 and Game.state.credits == 0, "partial healing caps at max and costs one treatment")
 	reset(50, 100, 105)
 	check(Game.heal_at("clinic") and Game.state.currentHp == 82, "uses maximum HP with existing roundi rounding")
@@ -159,6 +161,7 @@ func _ready() -> void:
 	Game.state = {}
 	check(Game.load_game() and Game.state.currentHp == 80 and Game.state.credits == 0 and Game.state.currentPlaceId == "clinic", "paid treatment restores together")
 	await verify_views(100, 50, false, "affordable")
+	await verify_views(100, 95, false, "near full HP")
 	await verify_views(99, 50, true, "insufficient")
 	await verify_views(300, 100, true, "full HP")
 	await verify_laboratory_views()
