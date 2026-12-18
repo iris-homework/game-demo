@@ -250,17 +250,13 @@ func attack_hit_count(effect: Dictionary, form: String, enemy_before: Dictionary
 	if form == "ranged" and effect.get("allAmmoHits",false): return 1 + ammo_before
 	return int(effect.get("hits", 1)) + (1 if form == "ranged" and effect.has("bleedExtraHit") and int(enemy_before.get("bleed", 0)) >= int(effect.bleedExtraHit) else 0)
 
-func ranged_base_bonus(effect: Dictionary, ammo_before: int, enemy_before: Dictionary) -> int:
-	var amount := int(effect.get("rangedBonus", 0))
-	if ammo_before == 1: amount += int(effect.get("lastAmmoBonus", 0))
-	if int(enemy_before.hp) * 2 <= int(enemy_before.maxHp): amount += int(effect.get("executeBonus", 0))
-	return amount
-
 func attack_hit_amount(definition: Dictionary, effect: Dictionary, form: String, ammo_before: int, enemy_before: Dictionary, bonus: int, extra: int) -> int:
 	var base := int(effect.get("amount", 0)) + bonus + (buffs.count(self, "strength") if definition.get("type", "") == "attack" else 0)
 	if form == "ranged":
-		base += ranged_base_bonus(effect, ammo_before, enemy_before)
+		base += int(effect.get("rangedBonus",0))
 		base += extra * int(definition.get("extraAmmoBonus", 0))
+		if ammo_before == 1: base += int(effect.get("lastAmmoBonus", 0))
+		if int(enemy_before.hp) * 2 <= int(enemy_before.maxHp): base += int(effect.get("executeBonus", 0))
 	elif form == "melee":
 		base += int(effect.get("meleeBonus", 0))
 	var multiplier := (2.0 if buffs.count(self,"ranged_mastery") > 0 else 1.5) if form == "ranged" else 1.0

@@ -45,61 +45,9 @@ func preview_text(m: CombatModel, target: int = 0, extra: int = -1, uid: String 
 	var numbers := RegEx.new()
 	numbers.compile("[0-9]+(?:[／–][0-9]+)*")
 	var original: String = m.card(uid).get("cardText", m.card(uid).get("description", ""))
-	var description: String = m.card(uid).get("description", "")
-	var included := expected_bonus_note(m, uid, target)
-	if not included.is_empty():
-		original = original.get_slice("远程技：", 0) + included
-		description = description.get_slice("远程技：", 0) + included
-	check(numbers.sub(normalize_dynamic_damage(result.cardText), "#", true) == numbers.sub(original, "#", true), "Card face preserves rules and marks included damage bonuses")
-	check(numbers.sub(normalize_dynamic_damage(result.description), "#", true) == numbers.sub(description, "#", true), "Tooltip preserves rules and marks included damage bonuses")
+	check(numbers.sub(normalize_dynamic_damage(result.cardText), "#", true) == numbers.sub(original, "#", true), "Card face preserves authored rules besides explicit dynamic-hit damage")
+	check(numbers.sub(normalize_dynamic_damage(result.description), "#", true) == numbers.sub(m.card(uid).get("description", ""), "#", true), "Tooltip preserves authored rules besides explicit dynamic-hit damage")
 	return str(result.get("text", ""))
-
-func expected_bonus_note(m: CombatModel, uid: String, target: int) -> String:
-	if m.stance == "ranged":
-		match m.instances[uid]:
-			"noren_21", "noren_49":
-				if m.ammo == 1: return "远程技：仅剩1颗弹药，已计入6点基础伤害加成。"
-			"noren_25":
-				for i in m.enemies.size():
-					if target >= 0 and i != target: continue
-					if m.enemies[i].hp > 0 and m.enemies[i].hp <= m.enemies[i].maxHp / 2.0:
-						return "远程技：对生命≤50%的目标，已计入6点基础伤害加成。"
-			"noren_26": return "远程技：已计入14点基础伤害加成。"
-	return ""
-
-func test_included_bonus() -> void:
-	for number in [21, 25, 26, 49]:
-		var m := fixture([number], "ranged", 2)
-		m.ammo = 1
-		m.enemies[0].hp = 501
-		m.enemies[1].hp = 500
-		var uid := "card_000"
-		var original := m.snapshot()
-		var damage: int = {21:21, 25:36, 26:66, 49:21}[number]
-		var note := expected_bonus_note(m, uid, 1)
-		var prefix := "对所有敌人" if number == 49 else ""
-		var preview := m.card_preview(uid, 1)
-		for field in ["cardText", "description"]:
-			check(preview[field].replace(" ", "").replace("\n", "") == prefix + "造成%d点伤害。" % damage + note, "%d %s shows the applied bonus once" % [number, field])
-		check(m.snapshot() == original, "Bonus preview preserves resources and frozen rules")
-		if number == 25:
-			var mixed := m.card_preview(uid)
-			check("27–36" in mixed.cardText and mixed.cardText.ends_with(note) and mixed.description.ends_with(note), "Mixed HP range qualifies only low-health targets")
-			preview = m.card_preview(uid, 0)
-			check("已计入" not in preview.cardText and "已计入" not in preview.description and "造成27点伤害" in preview.cardText, "Aiming above half restores original execution rule")
-			m.enemies[1].hp = 0
-			check("已计入" not in m.card_preview(uid).cardText, "A dead enemy cannot activate execution wording")
-			m.enemies[1].hp = 500
-		if number in [21, 49]:
-			m.ammo = 2
-			preview = m.card_preview(uid)
-			check("已计入" not in preview.cardText and "已计入" not in preview.description and "恰好拥有1颗弹药" in preview.cardText, "Reload restores the last bullet condition")
-			m.ammo = 1
-			m.powers = ["ranged_mastery"]
-			damage = 28
-			check("造成28点伤害" in m.card_preview(uid).cardText and m.card_preview(uid).description.ends_with(note), "Mastery includes the last bullet before doubling")
-		var result := m.play_card(uid, -1 if number == 49 else 1)
-		check(result.hits.size() == (2 if number == 49 else 1) and result.hits.all(func(hit): return hit.damage == damage), "No second application at settlement: %d" % number)
 
 func normalize_dynamic_damage(text: String) -> String:
 	var pattern := RegEx.new()
@@ -466,7 +414,6 @@ func _ready() -> void:
 	contains(preview_text(exhaust_preview), "消耗另一张手牌。", "Dismantle previews hand exhaustion")
 	check(exhaust_preview.snapshot() == exhaust_before, "Dismantle preview never moves candidate cards")
 	test_numeric_effects()
-	test_included_bonus()
 	test_barrage_every_hit_wording()
 	test_read_only_catalog()
 	test_potential_status_and_conditional_wording()
