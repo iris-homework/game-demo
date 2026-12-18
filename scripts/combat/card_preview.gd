@@ -57,15 +57,36 @@ static func build(model, uid: String, target: int, extra: int) -> Dictionary:
 				lines.append(prefix + number + row.unit + row.name + "。")
 	if model.is_noren() and definition.get("exhaust", false): lines.append("消耗。")
 	if extra < 0 and limit > 0: lines.append("可选额外耗弹0–%d。" % limit)
-	return {"text":"\n".join(lines), "cardText":_card_text(definition, rows), "description":_card_text({"cardText":definition.get("description", "")}, rows), "effects":rows}
+	var note := _included_bonus(model, definition, candidates)
+	var description: String = definition.get("description", "")
+	return {"text":"\n".join(lines), "cardText":_card_text(definition.get("cardText", description), rows, note), "description":_card_text(description, rows, note), "effects":rows}
 
-static func _card_text(definition: Dictionary, rows: Array) -> String:
+# The displayed damage already includes the bonus, even before a target is
+# selected. In a mixed range the execution note applies only to eligible foes.
+static func _included_bonus(model, definition: Dictionary, candidates: Array) -> String:
+	if not model.is_noren() or model.stance != "ranged" or definition.get("effects", []).size() != 1: return ""
+	var effect: Dictionary = definition.effects[0]
+	if effect.type != "damage": return ""
+	var condition := ""
+	if effect.has("lastAmmoBonus"): condition = "仅剩1颗弹药，"
+	elif effect.has("executeBonus"): condition = "对生命≤50%的目标，"
+	elif not effect.has("rangedBonus"): return ""
+	for index in candidates:
+		if index < 0: continue
+		var amount: int = model.ranged_base_bonus(effect, model.ammo, model.enemies[index])
+		if amount > 0: return "远程技：" + condition + "已计入%d点基础伤害加成。" % amount
+	return ""
+
+static func _card_text(text: String, rows: Array, note: String) -> String:
 	# Keep authored rules. Replace effect numbers; dynamic multi-hit attacks need
 	# explicit first/later wording when their segment values differ. Implicit
 	# attack ammo, stance rewards and bleed triggers never introduce new lines.
-	var text: String = definition.get("cardText", definition.get("description", ""))
 	var damage_rows: Array = rows.filter(func(row): return row.type == "damage")
 	var pattern := RegEx.new()
+	if not note.is_empty():
+		# Leave other rules and older frozen definitions with different effects intact.
+		pattern.compile("远程技：(?:若[^。]*，)?(?:本牌)?基础伤害(?:增加|[+])\\s*\\d+。$")
+		text = pattern.sub(text, note)
 	pattern.compile("造成\\s*(\\d+)\\s*点伤害(?:[，,]\\s*共\\s*(\\d+)\\s*次)?")
 	var matches := pattern.search_all(text)
 	# A single hit can print both base damage and its melee replacement.
