@@ -139,7 +139,7 @@ func test_draw_exhaustion_and_legacy() -> void:
 	check(result.drawn.is_empty() and result.exhausted and model.exhaust_pile.has("card_000") and model.hand.is_empty(), "Calculation exhausts even when no other card can be drawn")
 	conserved(model,"Calculation with empty drawable zones")
 	# initialize() merges prototype profile.cards (including test_attack), so
-	# erasing only 44/45 would leave 44 entries, not a 43-definition legacy catalog.
+	# erasing only 44/45 would leave later definitions, not a 43-definition legacy catalog.
 	model = fixtures.fixture([41])
 	var legacy_catalog: Dictionary = {}
 	for number in range(1,44):
@@ -162,7 +162,7 @@ func test_draw_exhaustion_and_legacy() -> void:
 func test_catalog_faces_and_resource_hud() -> void:
 	var distribution := {"C":0,"B":0,"A":0,"S":0}
 	for definition in Game.card_catalog.values(): distribution[definition.rarity] += 1
-	check(Game.library_cards().size() == 45 and Game.card_catalog.size() == 45 and distribution == {"C":4,"B":27,"A":10,"S":4}, "Formal library contains 45 cards with the intended rarity counts")
+	check(Game.library_cards().size() == 51 and Game.card_catalog.size() == 51 and distribution == {"C":4,"B":31,"A":12,"S":4}, "Formal library contains 51 cards with the intended rarity counts")
 	for number in [44,45]:
 		var id := "noren_%02d" % number
 		var definition: Dictionary = Game.card_catalog[id]

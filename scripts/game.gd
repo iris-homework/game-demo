@@ -1668,7 +1668,7 @@ func valid_frozen_card(definition) -> bool:
 		if effect.type == "remove_soul_link" and not (effect.get("enemyId") in ["dancer_black", "dancer_white"] and buffs._valid_count(effect.get("amount"), 2) and effect.amount > 0): return false
 		if effect.has("meleeBonus") and not buffs._valid_count(effect.meleeBonus): return false
 		if effect.type == "energy" and not CombatModel.valid_energy_effect(effect): return false
-		for key in ["allAmmoHits", "rangedIgnoreBlock"]:
+		for key in ["allAmmoHits", "rangedIgnoreBlock", "requiresEmptyAmmo"]:
 			if effect.has(key) and not effect[key] is bool: return false
 	return true
 

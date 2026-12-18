@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-18",
+  "template": "neon-comic-title-v3",
+  "tool": "built-in image_gen",
+  "reference_sha256": "1577f1d761c25cfb250d9109d6a8ed0bd9ccd01fdbcb4d5874edc6578f8f2eb3",
+  "visual_review": {
+    "reviewer": "Codex",
+    "widths_px": [
+      1086,
+      380,
+      173
+    ],
+    "result": "通过。标题、费用、品级和规则清晰，插画主体可辨。",
+    "user_acceptance": "pending",
+    "game_window": "not_tested"
+  },
+  "headless_loaded": 51,
+  "cards": [
+    {
+      "id": "noren_46",
+      "name": "蹬离射击",
+      "resource": "assets/cards/noren_no_character_v3/noren_46.png",
+      "sha256": "e85eaceb05e4662b81e6b649ef061712264a87c34b181320ea99199910182064",
+      "illustration_sha256": "7f404911dc2f32055bbe5e873017f1e32271d8c22b4eb93d5bddf6e9eb48cc49",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. An isolated futuristic black and silver rocket boot springing up and away diagonally from a rooftop ledge, with bright cyan afterimages and hot pink energy jet shooting down from its heel against the ground. A bold white graphic starburst under the boot. Dynamic acrobatic jump, game equipment icon.",
+      "lines": [
+        "造成6点伤害，",
+        "然后进入远程形态。"
+      ]
+    },
+    {
+      "id": "noren_47",
+      "name": "空仓应变",
+      "resource": "assets/cards/noren_no_character_v3/noren_47.png",
+      "sha256": "92c77720852971bb50c57516de8c6278d970c69200803b52b70187699b337604",
+      "illustration_sha256": "9b631db69a2dbd512e0f2525e8f93447011694f2bdc47fa720d57f88a9ad7cc1",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. A tilted empty black magazine with its exposed silver follower, two chunky fresh hot-pink shotgun shells spinning beside it, bright cyan angular shield arc rising behind them.",
+      "lines": [
+        "获得9点格挡。",
+        "若自身没有弹药，",
+        "额外获得2颗弹药",
+        "并抽1张牌。"
+      ]
+    },
+    {
+      "id": "noren_48",
+      "name": "穿甲弹",
+      "resource": "assets/cards/noren_no_character_v3/noren_48.png",
+      "sha256": "8da93b41be33d71baf3c0c2c15277bcfd2b42113419ed818b317e544143f216f",
+      "illustration_sha256": "7bffe1f97173d0c8359757fc2320d547a9fd649902c487ce49605e15f62945b9",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. A single sharp silver penetrator punching directly through a thick slab of black armor, tip jutting out toward the viewer to upper right, jagged chunks and a hot magenta shock ring around the puncture.",
+      "lines": [
+        "造成8点伤害。",
+        "远程技：本次攻击",
+        "本体伤害无视目标格挡。"
+      ]
+    },
+    {
+      "id": "noren_49",
+      "name": "最后通牒",
+      "resource": "assets/cards/noren_no_character_v3/noren_49.png",
+      "sha256": "4336f8aef22b010b170e0fc6aa6d2f39d80cf33f80246f36b3fba254ddbe2a73",
+      "illustration_sha256": "6fcd3ccc9fdd5d5adde42b28611fc5c1c47bd10be48138b7f1c90864a2b8b1f2",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. A single blazing cream detonation at lower center sending three bold magenta projectile streaks in a wide fan towards upper left, upper middle and upper right. Three distinct impacts, graphic explosive silhouette.",
+      "lines": [
+        "对所有敌人造成8点伤害。",
+        "远程技：若打出本牌前",
+        "恰好拥有1颗弹药，",
+        "本牌基础伤害增加6。"
+      ]
+    },
+    {
+      "id": "noren_50",
+      "name": "挑衅刀锋",
+      "resource": "assets/cards/noren_no_character_v3/noren_50.png",
+      "sha256": "9188b8a665a892bdb4ddf690c0ad856c158884a07831f4475ae268b8ddbd3785",
+      "illustration_sha256": "d1e262adf4eaab451e00e015b2b2b27414fd203eccd21f875bcc552ce8fd0504",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. An angular black theatrical taunting mask with a wide wicked ivory zigzag smile, narrow cyan glowing eye slits and two tiny cat-ear corners. Floating alone, tilted defiantly, encircled by a sweeping crescent of pink light like a taunt. Clean iconic silhouette, a playful trickster emblem.",
+      "lines": [
+        "对一名敌人施加3层裂伤，",
+        "获得1层弹反。"
+      ]
+    },
+    {
+      "id": "noren_51",
+      "name": "血债血偿",
+      "resource": "assets/cards/noren_no_character_v3/noren_51.png",
+      "sha256": "fa9faa2f33d05438ffb2b784f7a454e711e1ae2a488bcebe0fdf707d927128eb",
+      "illustration_sha256": "6770e7131bf035499583a69ace65bf573a4fd40bdf115dcdb3cd62d936ad7651",
+      "prompt": "Produce ONE new standalone full bleed landscape 3:2 illustration for an original cyberpunk deckbuilding game. Reference image shows four style examples: match only the inner artwork's distinctive gritty graphic print, hard ink cutouts, large clean silhouettes, hot pink slash, ivory, sparse cyan shards, on near black charcoal industrial city background with halftone texture. No cards, absolutely no frames, no border, no typography, no icons, no numbers, no letters, no hands, no characters. One composition fills the entire image, keep focal object centered in middle 70%, readable when tiny. Two opposed metallic blades collide midway in a white parry spark, wrapped by one thick swirling crimson return stroke with arrow-like tip and splashing red ink droplets tracing a circle of vengeance.",
+      "lines": [
+        "获得1层弹反。",
+        "本场战斗中，每次弹反后，",
+        "额外触发1次攻击者的裂伤。"
+      ]
+    }
+  ]
+}

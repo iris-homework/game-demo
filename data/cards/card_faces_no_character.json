@@ -1171,6 +1171,168 @@
           }
         ]
       }
+    },
+    "noren_46": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_46.png",
+      "definition": {
+        "id": "noren_46",
+        "number": "46",
+        "name": "蹬离射击",
+        "rarity": "B",
+        "cost": 1,
+        "type": "attack",
+        "archetype": "通用",
+        "description": "造成6点伤害，然后进入远程形态。",
+        "target": "enemy",
+        "sortOrder": 46,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 6
+          },
+          {
+            "type": "stance",
+            "value": "ranged"
+          }
+        ],
+        "cardText": "造成6点伤害，然后进入远程形态。"
+      }
+    },
+    "noren_47": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_47.png",
+      "definition": {
+        "id": "noren_47",
+        "number": "47",
+        "name": "空仓应变",
+        "rarity": "B",
+        "cost": 1,
+        "type": "skill",
+        "archetype": "通用",
+        "description": "获得9点格挡。若自身没有弹药，额外获得2颗弹药并抽1张牌。",
+        "target": "self",
+        "sortOrder": 47,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "block",
+            "amount": 9
+          },
+          {
+            "type": "ammo",
+            "amount": 2,
+            "requiresEmptyAmmo": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresEmptyAmmo": true
+          }
+        ],
+        "cardText": "获得9点格挡。若自身没有弹药，额外获得2颗弹药并抽1张牌。"
+      }
+    },
+    "noren_48": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_48.png",
+      "definition": {
+        "id": "noren_48",
+        "number": "48",
+        "name": "穿甲弹",
+        "rarity": "B",
+        "cost": 1,
+        "type": "attack",
+        "archetype": "爆发直伤流",
+        "description": "造成8点伤害。远程技：本次攻击本体伤害无视目标格挡。",
+        "target": "enemy",
+        "sortOrder": 48,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 8,
+            "rangedIgnoreBlock": true
+          }
+        ],
+        "cardText": "造成8点伤害。远程技：本次攻击本体伤害无视目标格挡。"
+      }
+    },
+    "noren_49": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_49.png",
+      "definition": {
+        "id": "noren_49",
+        "number": "49",
+        "name": "最后通牒",
+        "rarity": "A",
+        "cost": 2,
+        "type": "attack",
+        "archetype": "爆发直伤流",
+        "description": "对所有敌人造成8点伤害。远程技：若打出本牌前恰好拥有1颗弹药，本牌基础伤害增加6。",
+        "target": "all",
+        "sortOrder": 49,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 8,
+            "lastAmmoBonus": 6
+          }
+        ],
+        "cardText": "对所有敌人造成8点伤害。远程技：若打出本牌前恰好拥有1颗弹药，本牌基础伤害增加6。"
+      }
+    },
+    "noren_50": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_50.png",
+      "definition": {
+        "id": "noren_50",
+        "number": "50",
+        "name": "挑衅刀锋",
+        "rarity": "B",
+        "cost": 1,
+        "type": "skill",
+        "archetype": "裂伤流",
+        "description": "对一名敌人施加3层裂伤，获得1层弹反。",
+        "target": "enemy",
+        "sortOrder": 50,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "bleed",
+            "amount": 3
+          },
+          {
+            "type": "parry",
+            "amount": 1
+          }
+        ],
+        "cardText": "对一名敌人施加3层裂伤，获得1层弹反。"
+      }
+    },
+    "noren_51": {
+      "path": "res://assets/cards/noren_no_character_v3/noren_51.png",
+      "definition": {
+        "id": "noren_51",
+        "number": "51",
+        "name": "血债血偿",
+        "rarity": "A",
+        "cost": 1,
+        "type": "power",
+        "archetype": "裂伤流",
+        "description": "获得1层弹反。本场战斗中，每次弹反后，额外触发1次攻击者的裂伤。",
+        "target": "self",
+        "sortOrder": 51,
+        "artAssetId": "",
+        "effects": [
+          {
+            "type": "parry",
+            "amount": 1
+          },
+          {
+            "type": "power",
+            "value": "parry_bleed"
+          }
+        ],
+        "cardText": "获得1层弹反。本场战斗中，每次弹反后，额外触发1次攻击者的裂伤。"
+      }
     }
   }
 }

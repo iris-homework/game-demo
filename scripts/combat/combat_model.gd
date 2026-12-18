@@ -612,6 +612,10 @@ static func valid_energy_effect(effect: Dictionary) -> bool:
 	var amount = effect.get("amount")
 	return (amount is int or amount is float) and is_finite(float(amount)) and amount > 0 and amount == floor(float(amount))
 
+static func matches_start_resources(effect: Dictionary, form: String, ammo_before: int) -> bool:
+	# Evaluate every effect against the same resources, even after a reload.
+	return effect.get("when", form) == form and (not effect.get("requiresEmptyAmmo", false) or ammo_before == 0)
+
 func play_noren_card(uid: String, target_index: int, discard_uid: String, extra_ammo: int) -> Dictionary:
 	if not play_error(uid).is_empty(): return {}
 	var definition := card(uid)
@@ -632,7 +636,8 @@ func play_noren_card(uid: String, target_index: int, discard_uid: String, extra_
 			if effect.amount < 0 and not (effect.get("id", effect.type) == "strength" and buffs.valid_card_effect(effect)): return {}
 		if effect.type == "discard_attack" and not discard_uid in discard_candidates(uid): return {}
 		if effect.type == "exhaust_hand" and not discard_uid in exhaust_candidates(uid): return {}
-		if effect.has("allAmmoHits") and not effect.allAmmoHits is bool: return {}
+		for key in ["allAmmoHits", "rangedIgnoreBlock", "requiresEmptyAmmo"]:
+			if effect.has(key) and not effect[key] is bool: return {}
 		for key in ["bleedTriggers","rangedBonus","meleeBonus"]:
 			if effect.has(key) and (not (effect[key] is int or effect[key] is float) or not is_finite(float(effect[key])) or effect[key] < 0 or effect[key] != floor(float(effect[key]))): return {}
 	var at_start := stance
@@ -661,7 +666,7 @@ func play_noren_card(uid: String, target_index: int, discard_uid: String, extra_
 	var hits: Array = []
 	var damage := 0
 	for effect in effects:
-		if effect.get("when", at_start) != at_start: continue
+		if not matches_start_resources(effect, at_start, ammo_before): continue
 		if effect.has("requiresBleed") and (target_index < 0 or int(before[target_index].get("bleed", 0)) < int(effect.requiresBleed)): continue
 		var amount := int(effect.get("amount", 0))
 		match effect.type:

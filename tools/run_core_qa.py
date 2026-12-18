@@ -18,7 +18,7 @@ from check_config import ROOT, validate_project
 SUITES = {
     "audio": ("audio/sfx_hooks_cleanup_tests", "audio/formal_audio_tests"),
     "story": ("story/mercenary_tests", "story/run", "story/event_refresh_tests"),
-    "combat": ("combat/rules/combat_tests", "combat/cards/resource_cards_tests"),
+    "combat": ("combat/rules/combat_tests", "combat/cards/resource_cards_tests", "combat/cards/noren_expansion_tests"),
 }
 FAILURE = re.compile(r"SCRIPT ERROR|Parse Error|^\s*ERROR:|Assertion failed|\bchecks, [1-9]\d* failures\b|failures=[1-9]\d*", re.M)
 SUMMARY = re.compile(r"(?:(\d+) checks, 0 failures|checks=(\d+) failures=0)")

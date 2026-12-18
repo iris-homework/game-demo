@@ -116,6 +116,17 @@
             "type": "integer",
             "minimum": 0,
             "description": "Explicit total bleed triggers per body hit, replacing the normal stance default."
+          },
+          "requiresEmptyAmmo": {
+            "type": "boolean",
+            "description": "Resolve this effect only if ammo was zero before the card was played."
+          },
+          "rangedIgnoreBlock": {
+            "type": "boolean"
+          },
+          "lastAmmoBonus": {
+            "type": "integer",
+            "minimum": 0
           }
         },
         "allOf": [

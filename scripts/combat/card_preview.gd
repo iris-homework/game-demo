@@ -179,7 +179,7 @@ static func _variant(model, uid: String, target: int, extra: int) -> Array:
 	copy.discard_pile.erase(uid)
 	var draw_available: int = copy.draw_pile.size() + (copy.discard_pile.size() if copy.profile.get("recycleDiscardWhenEmpty", true) else 0)
 	for effect in definition.get("effects", []):
-		if copy.is_noren() and effect.get("when", form) != form: continue
+		if copy.is_noren() and not copy.matches_start_resources(effect, form, ammo_before): continue
 		var active: bool = not effect.has("requiresBleed") or int(before[target].get("bleed", 0)) >= int(effect.requiresBleed)
 		var amount := int(effect.get("amount", 0)) if active else 0
 		match effect.type:
@@ -286,7 +286,10 @@ static func _variant(model, uid: String, target: int, extra: int) -> Array:
 						ammo_model.buffs.apply_card_effect(ammo_model, effect, ammo_targets, {"stance":form, "before":before, "single":model.card_target(uid) == "enemy"})
 				var gained: int = copy.buffs.count(copy, id, index) - previous
 				if effect.type == "power":
-					rows.append({"type":"power", "text":definition.get("cardText", definition.get("description", "")) + ("\n已生效，不叠加。" if gained == 0 else "")})
+					# Immediate effects have their own rows, so describe only the ongoing power.
+					var power_text: String = definition.get("cardText", definition.get("description", ""))
+					if definition.effects.size() > 1: power_text = entry.description.get_slice("\n", 1)
+					rows.append({"type":"power", "text":power_text + ("\n已生效，不叠加。" if gained == 0 else "")})
 				else:
 					rows.append({"type":"buff", "id":id, "sourceType":effect.type, "finalCount":copy.buffs.count(copy, id, index), "name":entry.name, "enemy":enemy, "unit":"点" if id in ["block", "next_damage", "next_hit_damage", "next_discount"] else "层", "values":[gained]})
 					rows.back().merge(branches)

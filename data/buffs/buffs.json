@@ -334,5 +334,20 @@
     "showBadge": true,
     "cardApply": false,
     "description": "异罪 · {count} 层\n只强化下一次「太阳之下」：每层增加4点基础伤害，重击生效时清空全部层数。每承受一段攻击减少1层，完全格挡及0伤害攻击也减少；裂伤、污染、弹反等非攻击伤害不削层。最多3层，不强化普通光剑。"
+  },
+  {
+    "id": "parry_bleed",
+    "name": "血债血偿",
+    "category": "positive",
+    "target": "player",
+    "field": "powers",
+    "saveKey": "powers",
+    "stacking": "unique",
+    "duration": "battle",
+    "handler": "none",
+    "icon": "parry_bleed",
+    "color": "f25b69",
+    "showBadge": true,
+    "description": "血债血偿 · 本场持续\n每次弹反后，触发仍存活的攻击者的裂伤1次。多段攻击只弹反一次，同名能力不叠加。"
   }
 ]

@@ -7,7 +7,7 @@
 | 想确认什么 | 当前配置 | 实现入口 |
 | --- | --- | --- |
 | 可玩角色与初始卡组 | 诺伦，70 HP。初始有直击×4、护身×4、贴近×1、拉开距离×1，初始科技为空 | [角色配置](../data/player_characters.json) · [战斗规则](../data/combat/noren.json) |
-| 卡牌与科技 | 45 种正式诺伦卡牌。双人舞者的两张灵魂链接牌只在对应战斗使用。沃斯商场出售 12 项科技，每项 125 信用点，冒险最多携带 4 项 | [诺伦卡表](../data/cards/cards.json) · [舞者卡表](../data/cards/dancer_encounter_cards.json) · [商场货表](../data/technology_shop.json) |
+| 卡牌与科技 | 51 种正式诺伦卡牌。双人舞者的两张灵魂链接牌只在对应战斗使用。沃斯商场出售 12 项科技，每项 125 信用点，冒险最多携带 4 项 | [诺伦卡表](../data/cards/cards.json) · [舞者卡表](../data/cards/dancer_encounter_cards.json) · [商场货表](../data/technology_shop.json) |
 | 城市与剧情 | 地图有 17 个地点。第一周 9 个事件，第二周 7 个事件，两周第 7 天分别挑战双人舞者和诺斯 | [地点](../data/places.json) · [第一周事件](../data/weeks/week1/events.json) · [第二周事件](../data/weeks/week2/events.json) |
 | 战斗与演练 | 12 场普通战、2 场 Boss 战。菜单的 14 组演练引用正式阵容，采用普通难度 | [正式战斗](../data/battles.json) · [演练目录](../data/training_enemies.json) |
 | 周次与存档 | 第一周结算后可满血进入第二周。正式战斗有开局快照时，从菜单继续会回到该场固定开局。演练退出后恢复原冒险 | [流程与保存](../scripts/game.gd) · [存档维护与恢复](维护文档.md#存档维护与恢复) |

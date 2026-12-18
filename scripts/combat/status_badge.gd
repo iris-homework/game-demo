@@ -68,6 +68,10 @@ func _draw() -> void:
 		"parry":
 			poly([Vector2(2,5),Vector2(12,1),Vector2(23,5),Vector2(21,19),Vector2(12,27),Vector2(4,20)],tint)
 			draw_polyline(PackedVector2Array([Vector2(7,17),Vector2(15,9),Vector2(15,15),Vector2(20,10)]),Color("133c35"),2,true)
+		"parry_bleed":
+			poly([Vector2(2,5),Vector2(12,1),Vector2(23,5),Vector2(21,19),Vector2(12,27),Vector2(4,20)],tint)
+			poly([Vector2(12,5),Vector2(7,14),Vector2(8,18),Vector2(12,20),Vector2(16,18),Vector2(17,14)],Color("501b36"))
+			draw_line(Vector2(10,14),Vector2(10,16),tint.lightened(0.5),2,true)
 		"damage", "technology":
 			poly([Vector2(18,1),Vector2(24,2),Vector2(23,9),Vector2(11,21),Vector2(6,16)],tint)
 			draw_line(Vector2(3,15),Vector2(13,25),tint,4,true)

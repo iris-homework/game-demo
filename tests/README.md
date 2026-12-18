@@ -18,7 +18,7 @@
 | 要检查的行为 | 可直接打开的场景 |
 | --- | --- |
 | 出牌、形态、Buff 与伤害顺序 | [战斗模型](combat/rules/combat_tests.tscn) · [诺伦牌组](combat/cards/noren_cards_tests.tscn) · [只读预览](combat/cards/combat_preview_tests.tscn) · [Buff 库](combat/rules/buff_library_tests.tscn) |
-| 卡牌内容与奖励 | [防御卡](combat/cards/defense_cards_tests.tscn) · [零费资源卡](combat/cards/resource_cards_tests.tscn) · [奖励品级](combat/cards/card_reward_rates_tests.tscn) · [信用点范围](combat/cards/reward_credit_range_tests.tscn) · [领取后刷新](combat/cards/reward_refresh_tests.tscn) |
+| 卡牌内容与奖励 | [46—51 号新卡](combat/cards/noren_expansion_tests.tscn) · [防御卡](combat/cards/defense_cards_tests.tscn) · [零费资源卡](combat/cards/resource_cards_tests.tscn) · [奖励品级](combat/cards/card_reward_rates_tests.tscn) · [信用点范围](combat/cards/reward_credit_range_tests.tscn) · [领取后刷新](combat/cards/reward_refresh_tests.tscn) |
 | 选牌、拖拽、牌堆与数字键 | [指针输入](combat/interaction/interaction_visual.tscn) · [拖牌](combat/interaction/drag_visual.tscn) · [浏览牌堆](combat/interaction/pile_visual.tscn) · [战斗快捷键](combat/interaction/battle_shortcut_input_tests.tscn) |
 | 卡面、字体与控制台 | [卡面绑定](fixed_card_face_tests.tscn) · [悬停字体](rendering/card_hover_font_tests.tscn) · [牌库筛选](card_library_filters.tscn) · [战斗命令](combat/cards/console_battle_tests.tscn) |
 | 主角与科技 | [主角配置](characters/player_character_tests.tscn) · [携带与卸下](technology_loadout_tests.tscn) · [主动与被动效果](combat/technology/technology_expansion_tests.tscn) · [科技分页](technology_expansion_ui_tests.tscn) · [科技图标](technology_icons_tests.tscn) |

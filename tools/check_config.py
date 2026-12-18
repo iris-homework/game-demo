@@ -281,6 +281,8 @@ class Validator:
                 if not isinstance(effect, dict):
                     continue
                 at = f"$[{index}].effects[{n}]"
+                if effect.get("type") == "power":
+                    self.ref(effect.get("value"), buffs, "data/cards/cards.json", at + ".value")
                 if effect.get("type") == "buff":
                     self.ref(effect.get("id"), buffs, "data/cards/cards.json", f"$[{index}].effects[{n}].id")
                 if effect.get("type") in ("damage", "draw", "ammo") and "amount" not in effect:

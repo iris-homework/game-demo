@@ -52,7 +52,13 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(check_config.validate_project(check_config.ROOT)["errors"], [])
         report = check_config.validate_project(self.root)
         self.assertEqual(report["errors"], [])
-        self.assertEqual((report["cards"], report["events"], report["battles"]), (45, 16, 14))
+        self.assertEqual((report["cards"], report["events"], report["battles"]), (51, 16, 14))
+
+    def test_expansion_effects(self):
+        self.mutate("cards/cards.json", lambda cards: cards[46]["effects"][1].update(requiresEmptyAmmo=1))
+        self.rejected("cards/cards.json", "[46].effects[1].requiresEmptyAmmo")
+        self.mutate("cards/cards.json", lambda cards: cards[50]["effects"][1].update(value="unknown_power"))
+        self.rejected("cards/cards.json", "[50].effects[1].value")
 
     def test_duplicate_array_id(self):
         self.mutate("cards/cards.json", lambda cards: cards.append(cards[0]))
@@ -77,7 +83,7 @@ class ConfigTests(unittest.TestCase):
     def test_unknown_effect_and_invalid_energy(self):
         def edit(cards):
             cards[0]["effects"][0]["type"] = "not_implemented"
-            cards[-2]["effects"][0]["amount"] = 0
+            cards[43]["effects"][0]["amount"] = 0
         self.mutate("cards/cards.json", edit)
         self.rejected("cards/cards.json", "[0].effects[0].type")
         self.rejected("cards/cards.json", "[43].effects[0].amount")

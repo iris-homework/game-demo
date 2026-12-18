@@ -206,8 +206,12 @@ func apply_melee_attack_bleed(model, index: int, form: String) -> int:
 
 func after_attack_hit(model, index: int, form: String, hit: Dictionary, triggers: int = -1) -> void:
 	hit.attackDamage = hit.damage
-	hit.bleedDamage = 0
 	var times := triggers if triggers >= 0 else (1 if form == "ranged" else 0)
+	_resolve_bleed(model, index, hit, times)
+
+# Append damage to the same hit event so death effects and the HUD resolve once.
+func _resolve_bleed(model, index: int, hit: Dictionary, times: int) -> void:
+	hit.bleedDamage = 0
 	for tick in times:
 		if model.enemies[index].hp <= 0 or count(model,"bleed",index) <= 0: break
 		var bleeding: Dictionary = model.enemy_damage(index, count(model, "bleed", index))
@@ -251,7 +255,7 @@ func after_enemy_attack(model, index: int, total: int) -> Array:
 		var counter: Dictionary = model.enemy_damage(index, roundi(total * 0.5))
 		model.gain_ammo(1)
 		counter.ammoAfter = model.ammo
-		counter.bleedAfter = count(model, "bleed", index)
+		_resolve_bleed(model, index, counter, count(model, "parry_bleed"))
 		counters.append(counter)
 		_write_count(model, "parry", layers - 1)
 	return counters
